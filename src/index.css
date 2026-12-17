@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-midnight: #080B14;
+  --color-surface: #0D1220;
+  --color-surface-elevated: #12182B;
+  --color-electric: #3B82F6;
+  --color-violet-accent: #8B5CF6;
+  --color-cyan-accent: #22D3EE;
+}
+
+@layer base {
+  html {
+    background-color: #080B14;
+    color: #F1F5F9;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #080B14;
+    color: #F1F5F9;
+    overflow-x: clip;
+    letter-spacing: 0.01em;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3B82F6;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: rgba(59, 130, 246, 0.35);
+    color: #FFFFFF;
+  }
+}
+
+/* Subtle architectural grid for atmospheric depth */
+.bg-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 15%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 15%, transparent 80%);
+}
+
+/* Subtle glass panel surface */
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 22, 39, 0.78) 0%,
+    rgba(11, 15, 28, 0.88) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Hairline gradient specular sheen along card top edge */
+.top-specular {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(59, 130, 246, 0.4) 30%,
+    rgba(34, 211, 238, 0.35) 55%,
+    rgba(139, 92, 246, 0.3) 75%,
+    transparent 100%
+  );
+}
+
+/* Refined accent text gradient */
+.text-accent-gradient {
+  background: linear-gradient(100deg, #93C5FD 0%, #3B82F6 38%, #A78BFA 72%, #22D3EE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ambient radial gradient meshes */
+.ambient-hero-primary {
+  background: radial-gradient(
+    circle at center,
+    rgba(59, 130, 246, 0.17) 0%,
+    rgba(139, 92, 246, 0.08) 42%,
+    transparent 70%
+  );
+}
+
+.ambient-hero-secondary {
+  background: radial-gradient(
+    circle at center,
+    rgba(34, 211, 238, 0.12) 0%,
+    rgba(59, 130, 246, 0.06) 45%,
+    transparent 72%
+  );
+}
+
+.hero-spotlight {
+  background: radial-gradient(
+    circle at center,
+    rgba(59, 130, 246, 0.16) 0%,
+    rgba(34, 211, 238, 0.06) 35%,
+    rgba(139, 92, 246, 0.03) 55%,
+    transparent 72%
+  );
+}
+
+.card-spotlight {
+  background: radial-gradient(
+    circle at center,
+    rgba(59, 130, 246, 0.14) 0%,
+    rgba(139, 92, 246, 0.06) 40%,
+    transparent 70%
+  );
+}
+
+/* Marquee divider animation (compositor-only transform) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Slow ambient drift for hero gradient orbs */
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes ambient-drift-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-20px, 22px, 0) scale(1.05);
+  }
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 18s ease-in-out infinite;
+}
+
+.animate-ambient-drift-reverse {
+  animation: ambient-drift-reverse 22s ease-in-out infinite;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080B14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-ambient-drift,
+  .animate-ambient-drift-reverse {
+    animation: none;
+  }
+}
